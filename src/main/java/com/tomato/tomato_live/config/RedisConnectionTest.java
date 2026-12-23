@@ -1,4 +1,4 @@
-package config;
+package com.tomato.tomato_live.config;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.data.redis.core.StringRedisTemplate;

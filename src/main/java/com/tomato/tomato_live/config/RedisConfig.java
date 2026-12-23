@@ -1,4 +1,4 @@
-package config;
+package com.tomato.tomato_live.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
