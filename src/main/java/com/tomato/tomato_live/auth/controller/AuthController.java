@@ -62,6 +62,8 @@ public class AuthController {
     public ResponseEntity<RestaurantRegistrationResponse> registerRestaurant(
             @Valid @RequestBody RestaurantRegistrationRequest request) {
 
+        System.out.println("RESTAURANT REGISTRATION ENDPOINT HIT");
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(restaurantRegistrationService.registerRestaurant(request));
     }

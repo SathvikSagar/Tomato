@@ -1,5 +1,6 @@
 
 package com.tomato.tomato_live.config;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.context.annotation.Bean;
@@ -33,22 +34,32 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    "/api/auth/register/customer",
-                    "/api/auth/register/rider",
-                    "/api/auth/register/restaurant",
-                    "/api/auth/login",
-                    "/docs/**",
-                    "/v3/api-docs/**"
-                ).permitAll()
+            	    // Public endpoints
+            	    .requestMatchers(
+            	        "/api/auth/register/**",
+            	        "/api/auth/login",
+            	        "/docs/**",
+            	        "/v3/api-docs/**"
+            	    ).permitAll()
 
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
-                .requestMatchers("/api/rider/**").hasRole("RIDER")
-                .requestMatchers("/api/restaurant/**").hasRole("RESTAURANT")
+            	    // Admin
+            	    .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                .anyRequest().authenticated()
-            )
+            	    // Customer
+            	    .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+
+            	    // Restaurant
+            	    .requestMatchers("/api/restaurant/**").hasRole("RESTAURANT")
+
+            	    // Rider
+            	    .requestMatchers("/api/rider/**").hasRole("RIDER")
+
+            	    // Order creation
+            	    .requestMatchers(HttpMethod.POST, "/api/orders").hasRole("CUSTOMER")
+
+            	    // Everything else
+            	    .anyRequest().authenticated()
+            	)
 
             .addFilterBefore(
                 jwtAuthenticationFilter,
