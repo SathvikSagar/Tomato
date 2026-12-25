@@ -9,8 +9,8 @@ app:
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/tomato_live?options=-c%20TimeZone%3DAsia%2FKolkata
-    username: tomato
-    password: tomato_dev_password
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   data:
