@@ -11,6 +11,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.tomato.tomato_live.auth.security.CustomUserDetails;
 import com.tomato.tomato_live.auth.service.JwtService;
 
 import jakarta.servlet.FilterChain;
@@ -56,6 +57,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(email);
+                System.out.println("JWT email: " + email);
+                System.out.println("User enabled: " + userDetails.isEnabled());
+                System.out.println("Authorities: " + userDetails.getAuthorities());
+
+                boolean valid = jwtService.isTokenValid(
+                        token,
+                        ((CustomUserDetails) userDetails).getUser()
+                );
+
+                System.out.println("JWT valid: " + valid);
 
                 if (userDetails.isEnabled()
                         && jwtService.isTokenValid(token,
@@ -77,6 +88,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception ex) {
+            ex.printStackTrace();
             SecurityContextHolder.clearContext();
         }
 

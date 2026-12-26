@@ -52,6 +52,9 @@ public class User {
 
     public User() {
     }
+    public Boolean getActive() {
+        return active;
+    }
 
     @PrePersist
     public void prePersist() {

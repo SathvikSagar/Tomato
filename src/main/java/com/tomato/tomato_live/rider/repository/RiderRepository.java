@@ -1,12 +1,22 @@
-
 package com.tomato.tomato_live.rider.repository;
 
 import java.util.Optional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+
 import com.tomato.tomato_live.rider.entity.Rider;
 
 public interface RiderRepository extends JpaRepository<Rider, Long> {
-	Optional<Rider> findByUserId(Long userId);
-		
+
+    Optional<Rider> findByUserId(Long userId);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT r FROM Rider r WHERE r.id = :riderId")
+    Optional<Rider> findByIdForUpdate(
+            @Param("riderId") Long riderId
+    );
+    
 }

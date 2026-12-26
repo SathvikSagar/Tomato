@@ -56,6 +56,27 @@ public class SecurityConfig {
 
             	    // Order creation
             	    .requestMatchers(HttpMethod.POST, "/api/orders").hasRole("CUSTOMER")
+            	    
+            	    .requestMatchers(HttpMethod.POST, "/api/orders/*/accept")
+            	    .hasRole("RESTAURANT")
+
+            	    .requestMatchers(HttpMethod.POST, "/api/orders/*/ready")
+            	    .hasRole("RESTAURANT")
+            	    
+            	    .requestMatchers(HttpMethod.POST, "/api/riders/*/location")
+            	    .hasRole("RIDER")
+            	    
+            	    .requestMatchers(HttpMethod.GET, "/api/riders/*/offers")
+            	    .hasRole("RIDER")
+            	    
+            	    .requestMatchers(
+            	    	    HttpMethod.POST,
+            	    	    "/api/riders/*/offers/*/accept"
+            	    	).hasRole("RIDER")
+            	    .requestMatchers(
+            	    	    HttpMethod.POST,
+            	    	    "/api/restaurants/*/menu"
+            	    	).hasRole("RESTAURANT")
 
             	    // Everything else
             	    .anyRequest().authenticated()

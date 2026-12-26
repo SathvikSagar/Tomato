@@ -1,5 +1,6 @@
-
 package com.tomato.tomato_live.rider.entity;
+
+import java.time.OffsetDateTime;
 
 import com.tomato.tomato_live.user.entity.User;
 
@@ -13,7 +14,7 @@ public class Rider {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
@@ -21,7 +22,10 @@ public class Rider {
     private Integer capacity = 2;
 
     @Column(nullable = false)
-    private Boolean available = true;
+    private Boolean available = false;
+
+    @Column(name = "last_seen_at")
+    private OffsetDateTime lastSeenAt;
 
     public Long getId() {
         return id;
@@ -49,5 +53,13 @@ public class Rider {
 
     public void setAvailable(Boolean available) {
         this.available = available;
+    }
+
+    public OffsetDateTime getLastSeenAt() {
+        return lastSeenAt;
+    }
+
+    public void setLastSeenAt(OffsetDateTime lastSeenAt) {
+        this.lastSeenAt = lastSeenAt;
     }
 }

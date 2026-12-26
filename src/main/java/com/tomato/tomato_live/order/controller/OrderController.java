@@ -34,4 +34,17 @@ public class OrderController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+    @PostMapping("/{id}/accept")
+    public ResponseEntity<CreateOrderResponse> acceptOrder(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(orderService.acceptOrder(id));
+    }
+
+    @PostMapping("/{id}/ready")
+    public ResponseEntity<CreateOrderResponse> markOrderReady(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(orderService.markOrderReady(id));
+    }
 }

@@ -2,10 +2,14 @@ app:
   admin:
     name: ${APP_ADMIN_NAME:}
     email: ${APP_ADMIN_EMAIL:}
-    password: ${APP_ADMIN_PASSWORD:}+
+    password: ${APP_ADMIN_PASSWORD:}
+
   jwt:
     secret: ${JWT_SECRET}
     expiration: 86400000
+
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/tomato_live?options=-c%20TimeZone%3DAsia%2FKolkata
