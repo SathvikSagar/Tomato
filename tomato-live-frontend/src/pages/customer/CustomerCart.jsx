@@ -15,6 +15,7 @@ function CustomerCart() {
     totalAmount: 0
   });
 
+  
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState("");
