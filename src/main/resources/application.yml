@@ -4,34 +4,34 @@ app:
     name: ${APP_ADMIN_NAME:}
     email: ${APP_ADMIN_EMAIL:}
     password: ${APP_ADMIN_PASSWORD:}
-
   jwt:
     secret: ${JWT_SECRET}
     expiration: 86400000
-
   payment:
     webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
     token-secret: ${PAYMENT_TOKEN_SECRET}
-spring:
-  profiles:
-    active: demo
 
+spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/tomato_live?options=-c%20TimeZone%3DAsia%2FKolkata
+    url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   data:
     redis:
-      host: localhost
-      port: 6379
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:default}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: true
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: validate
-    show-sql: true
+    show-sql: false
 
 server:
-  port: 8081
+  port: ${PORT:8081}
