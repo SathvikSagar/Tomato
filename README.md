@@ -228,6 +228,28 @@ Production credentials and configuration are managed through environment variabl
 ## 🎯 Project Goal
 
 The goal of Tomato Live is to build a scalable food ordering and delivery backend that handles real-world challenges such as concurrent order processing, restaurant fulfillment, rider availability, location-based dispatch, and reliable delivery tracking.
+ ## 🔑 Demo Account Access
+
+The following accounts are available for evaluating the Tomato Live platform.
+
+| Role | Email | Account Status |
+|---|---|---|
+| Admin | `admin@tomatolive.com` | Active (verify) |
+| Customer | `customer2@test.com` | Active |
+| Rider | `rider2@test.com` | Verify approval |
+| Restaurant | `restaurant2@test.com` | Pending verification |
+
+### Demo Workflow
+
+1. Log in as a customer and place an order.
+2. Log in as a restaurant and accept and prepare the order.
+3. Log in as an admin to approve pending restaurant and rider accounts.
+4. Log in as a rider, accept the delivery assignment, and update delivery progress.
+5. Track the order through the customer dashboard.
+
+**Demo credentials:** Passwords are provided separately for evaluation.
+
+**Note:** Restaurant and rider access may require admin approval before they can perform their respective operations.
 
 ## 👨‍💻 Developer
 
