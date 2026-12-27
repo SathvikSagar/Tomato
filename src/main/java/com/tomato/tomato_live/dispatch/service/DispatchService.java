@@ -50,7 +50,7 @@ public class DispatchService {
 
         // 1. Stop if a rider is already assigned
         boolean alreadyAssigned =
-                assignmentRepository.existsByOrderIdAndStatus(
+                assignmentRepository.existsByOrder_IdAndStatus(
                         orderId, AssignmentStatus.ACTIVE);
 
         if (alreadyAssigned) {

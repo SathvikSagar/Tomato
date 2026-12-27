@@ -2,11 +2,13 @@ package com.tomato.tomato_live.order.repository;
 
 import java.util.Optional;
 
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import com.tomato.tomato_live.order.entity.IdempotencyKey;
 
 public interface IdempotencyKeyRepository
@@ -20,11 +22,25 @@ public interface IdempotencyKeyRepository
         INSERT INTO idempotency_keys
             (user_id, idempotency_key, request_hash)
         VALUES
-            (:userId, :key, :hash)
+            (:userId, :idempotencyKey, :hash)
         ON CONFLICT (user_id, idempotency_key) DO NOTHING
         """, nativeQuery = true)
     int insertIfAbsent(
             @Param("userId") Long userId,
-            @Param("key") String key,
+            @Param("idempotencyKey") String idempotencyKey,
             @Param("hash") String hash);
+
+	@Query("""
+	    SELECT k
+	    FROM IdempotencyKey k
+	    LEFT JOIN FETCH k.order
+	    WHERE k.userId = :userId
+	      AND k.idempotencyKey LIKE CONCAT(:prefix, '%')
+	    ORDER BY k.id
+	    """)
+	List<IdempotencyKey> findCheckoutKeys(
+	        @Param("userId") Long userId,
+	        @Param("prefix") String prefix
+	);
+
 }

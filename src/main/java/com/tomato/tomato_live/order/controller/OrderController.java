@@ -1,6 +1,7 @@
 package com.tomato.tomato_live.order.controller;
 
 import org.springframework.http.HttpStatus;
+import com.tomato.tomato_live.order.dto.OrderTrackingDetailsResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -47,4 +48,14 @@ public class OrderController {
 
         return ResponseEntity.ok(orderService.markOrderReady(id));
     }
+
+	@GetMapping("/{id}/tracking-details")
+	public ResponseEntity<OrderTrackingDetailsResponse> getTrackingDetails(
+	        @PathVariable Long id) {
+	
+	    return ResponseEntity.ok(
+	            orderService.getTrackingDetails(id)
+	    );
+	}
+
 }

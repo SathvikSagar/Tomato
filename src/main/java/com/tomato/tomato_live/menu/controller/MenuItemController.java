@@ -2,6 +2,8 @@
 package com.tomato.tomato_live.menu.controller;
 
 import org.springframework.http.HttpStatus;
+import java.util.List;
+import com.tomato.tomato_live.menu.dto.MenuItemResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,5 +30,11 @@ public class MenuItemController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(menuItemService.addMenuItem(restaurantId, request));
+    }
+    @GetMapping
+    public List<MenuItemResponse> getMenuItems(
+            @PathVariable Long restaurantId) {
+
+        return menuItemService.getAvailableMenuItems(restaurantId);
     }
 }

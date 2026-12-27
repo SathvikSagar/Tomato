@@ -61,4 +61,8 @@ public class CustomUserDetails implements UserDetails {
                 && !user.getAccountStatus().name().equals("REJECTED")
                 && !user.getAccountStatus().name().equals("SUSPENDED");
     }
+
+    public Long getId() {
+        return user.getId();
+    }
 }

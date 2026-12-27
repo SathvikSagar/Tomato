@@ -107,7 +107,7 @@ public class OfferAcceptanceService {
         }
 
         // 7. Check if the order already has an active assignment.
-        if (assignmentRepository.existsByOrderIdAndStatus(
+        if (assignmentRepository.existsByOrder_IdAndStatus(
                 orderId, AssignmentStatus.ACTIVE)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT, "Order already assigned");
@@ -115,7 +115,7 @@ public class OfferAcceptanceService {
 
         // 8. Enforce rider capacity.
         long activeAssignments =
-                assignmentRepository.countByRiderIdAndStatus(
+                assignmentRepository.countByRider_IdAndStatus(
                         riderId, AssignmentStatus.ACTIVE);
 
         if (activeAssignments >= rider.getCapacity()) {

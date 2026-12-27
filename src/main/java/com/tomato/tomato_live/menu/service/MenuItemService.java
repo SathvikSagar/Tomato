@@ -2,6 +2,8 @@
 package com.tomato.tomato_live.menu.service;
 
 import org.springframework.stereotype.Service;
+import java.util.List;
+import com.tomato.tomato_live.menu.dto.MenuItemResponse;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tomato.tomato_live.menu.dto.MenuItemRequest;
@@ -37,5 +39,23 @@ public class MenuItemService {
         item.setAvailable(true);
 
         return menuItemRepository.save(item);
+    }
+    @Transactional(readOnly = true)
+    public List<MenuItemResponse> getAvailableMenuItems(Long restaurantId) {
+
+        if (!restaurantRepository.existsById(restaurantId)) {
+            throw new RuntimeException("Restaurant not found");
+        }
+
+        return menuItemRepository
+                .findByRestaurantIdAndAvailableTrue(restaurantId)
+                .stream()
+                .map(item -> new MenuItemResponse(
+                        item.getId(),
+                        item.getName(),
+                        item.getPrice(),
+                        item.getAvailable()
+                ))
+                .toList();
     }
 }

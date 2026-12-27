@@ -1,3 +1,4 @@
+
 app:
   admin:
     name: ${APP_ADMIN_NAME:}
@@ -10,7 +11,11 @@ app:
 
   payment:
     webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
+    token-secret: ${PAYMENT_TOKEN_SECRET}
 spring:
+  profiles:
+    active: demo
+
   datasource:
     url: jdbc:postgresql://localhost:5432/tomato_live?options=-c%20TimeZone%3DAsia%2FKolkata
     username: ${DB_USERNAME}
@@ -23,9 +28,10 @@ spring:
       port: 6379
 
   jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: validate
-      show-sql: true
+    show-sql: true
 
 server:
-  port: 8080
+  port: 8081

@@ -1,6 +1,7 @@
 package com.tomato.tomato_live.payment.entity;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 import java.time.OffsetDateTime;
 
 import com.tomato.tomato_live.order.entity.Order;
@@ -26,6 +27,15 @@ public class Payment {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private PaymentStatus status = PaymentStatus.PENDING;
+    
+    @Column(name = "payment_token_id", unique = true)
+    private String paymentTokenId;
+
+    @Column(name = "payment_token_expires_at")
+    private OffsetDateTime paymentTokenExpiresAt;
+
+    @Column(name = "payment_token_used", nullable = false)
+    private boolean paymentTokenUsed = false;
 
     @Column(name = "provider_reference")
     private String providerReference;
@@ -100,5 +110,28 @@ public class Payment {
 
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
+    }
+    public String getPaymentTokenId() {
+        return paymentTokenId;
+    }
+
+    public void setPaymentTokenId(String paymentTokenId) {
+        this.paymentTokenId = paymentTokenId;
+    }
+
+    public OffsetDateTime getPaymentTokenExpiresAt() {
+        return paymentTokenExpiresAt;
+    }
+
+    public void setPaymentTokenExpiresAt(OffsetDateTime paymentTokenExpiresAt) {
+        this.paymentTokenExpiresAt = paymentTokenExpiresAt;
+    }
+
+    public boolean isPaymentTokenUsed() {
+        return paymentTokenUsed;
+    }
+
+    public void setPaymentTokenUsed(boolean paymentTokenUsed) {
+        this.paymentTokenUsed = paymentTokenUsed;
     }
 }

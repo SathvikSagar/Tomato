@@ -1,0 +1,372 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --tomato: #e74735;
+  --tomato-dark: #ce3829;
+  --tomato-light: #fff0eb;
+  --customer-bg: #f7f8fa;
+  --customer-card: #ffffff;
+  --customer-text: #202124;
+  --customer-muted: #777f89;
+  --customer-border: #eceef1;
+  --customer-shadow: 0 8px 28px rgba(30, 35, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.customer-dashboard {
+  min-height: 100vh;
+  background: var(--customer-bg);
+  color: var(--customer-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.customer-main {
+  width: min(1380px, 92%);
+  margin: 0 auto;
+  padding: 35px 0 65px;
+}
+
+.customer-main h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  margin: 22px 0 10px;
+  letter-spacing: -1px;
+}
+
+.customer-main h2 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 25px 0 18px;
+}
+
+.customer-main h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.customer-main p {
+  color: var(--customer-muted);
+  line-height: 1.65;
+}
+
+.customer-header {
+  height: 78px;
+  padding: 0 7%;
+  background: white;
+  border-bottom: 1px solid var(--customer-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.customer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tomato);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.customer-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--customer-muted);
+}
+
+.customer-welcome {
+  background: linear-gradient(120deg, #fff0e8, #fff8f1);
+  border-radius: 25px;
+  padding: 65px 50px;
+  margin: 8px 0 48px;
+}
+
+.welcome-label {
+  color: var(--tomato) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.customer-welcome h1 {
+  font-size: clamp(30px, 5vw, 45px);
+  max-width: 750px;
+  margin: 15px 0;
+}
+
+.restaurant-section {
+  margin-top: 35px;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 24px;
+}
+
+.restaurant-card {
+  background: white;
+  border: 1px solid var(--customer-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--customer-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(30, 35, 40, 0.10);
+}
+
+.restaurant-placeholder {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tomato-light);
+  color: var(--tomato);
+}
+
+.restaurant-info {
+  padding: 19px;
+}
+
+.restaurant-info h3 {
+  margin: 0 0 9px;
+}
+
+.restaurant-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.restaurant-info button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.customer-main button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 19px;
+  background: var(--tomato);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: 0.2s ease;
+}
+
+.customer-main button:hover:not(:disabled) {
+  background: var(--tomato-dark);
+  transform: translateY(-1px);
+}
+
+.customer-main button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.customer-main > button:first-child {
+  background: white;
+  color: var(--customer-text);
+  border: 1px solid var(--customer-border);
+}
+
+.customer-main > button:first-child:hover {
+  background: var(--tomato-light);
+  color: var(--tomato);
+}
+
+.cart-section {
+  background: white;
+  border: 1px solid var(--customer-border);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 22px 0;
+  box-shadow: var(--customer-shadow);
+}
+
+.cart-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--customer-border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-controls button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--customer-border);
+  padding-top: 20px;
+  margin-top: 15px;
+  font-size: 19px;
+}
+
+.checkout-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px !important;
+  font-size: 15px;
+}
+
+.cart-section form,
+.customer-main form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.customer-main label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--customer-text);
+}
+
+.customer-main input,
+.customer-main textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dfe2e6;
+  border-radius: 10px;
+  background: white;
+  color: var(--customer-text);
+  font: inherit;
+  outline: none;
+}
+
+.customer-main input:focus,
+.customer-main textarea:focus {
+  border-color: var(--tomato);
+  box-shadow: 0 0 0 3px rgba(231, 71, 53, 0.10);
+}
+
+.customer-main textarea {
+  resize: vertical;
+}
+
+.dashboard-error {
+  padding: 13px 16px;
+  color: #b42318 !important;
+  background: #fff0ee;
+  border: 1px solid #ffd5ce;
+  border-radius: 10px;
+}
+
+.loading-icon {
+  color: var(--tomato);
+  animation: customer-spin 1s linear infinite;
+}
+
+@keyframes customer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.route-info {
+  background: var(--tomato-light);
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+.route-info h3 {
+  color: var(--tomato-dark);
+}
+
+.leaflet-container {
+  border-radius: 14px;
+  z-index: 1;
+}
+
+.customer-main svg {
+  flex-shrink: 0;
+}
+
+.customer-main button svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 700px) {
+  .customer-main {
+    width: 92%;
+    padding-top: 22px;
+  }
+
+  .customer-header {
+    height: 65px;
+    padding: 0 4%;
+  }
+
+  .customer-logo {
+    font-size: 19px;
+  }
+
+  .customer-location {
+    font-size: 12px;
+  }
+
+  .customer-welcome {
+    padding: 35px 23px;
+    margin-bottom: 30px;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-section {
+    padding: 18px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cart-controls {
+    width: 100%;
+  }
+
+  .cart-total {
+    font-size: 16px;
+  }
+}

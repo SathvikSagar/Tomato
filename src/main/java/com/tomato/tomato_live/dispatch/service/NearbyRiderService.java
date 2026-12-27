@@ -86,7 +86,7 @@ public class NearbyRiderService {
             }
 
             long activeAssignments =
-                    assignmentRepository.countByRiderIdAndStatus(
+                    assignmentRepository.countByRider_IdAndStatus(
                             riderId, AssignmentStatus.ACTIVE);
 
             if (activeAssignments >= rider.getCapacity()) {

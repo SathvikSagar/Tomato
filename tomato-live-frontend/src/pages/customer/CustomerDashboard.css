@@ -1,0 +1,224 @@
+
+.customer-dashboard {
+  min-height: 100vh;
+  background: #fffdf9;
+  color: #202020;
+  font-family: "DM Sans", sans-serif;
+}
+
+.customer-header {
+  height: 75px;
+  padding: 0 7%;
+  background: #ffffff;
+  border-bottom: 1px solid #f0ece7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.customer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e54832;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.customer-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.customer-main {
+  width: 86%;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+.customer-welcome {
+  background: #fff4ed;
+  padding: 55px 45px;
+  border-radius: 18px;
+  margin-bottom: 45px;
+}
+
+.welcome-label {
+  color: #e54832;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.customer-welcome h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 12px 0;
+  max-width: 650px;
+}
+
+.customer-welcome p:last-child {
+  color: #777;
+  font-size: 15px;
+}
+
+.restaurant-section h2 {
+  font-size: 25px;
+  margin-bottom: 24px;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.restaurant-card {
+  background: white;
+  border: 1px solid #f0ece7;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.restaurant-placeholder {
+  height: 150px;
+  background: #fff0e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e54832;
+}
+
+.restaurant-info {
+  padding: 18px;
+}
+
+.restaurant-info h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.restaurant-info p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #777;
+  font-size: 13px;
+}
+
+.restaurant-info button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #e54832;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restaurant-info button:hover {
+  background: #c93624;
+}
+
+.loading-icon {
+  color: #e54832;
+  animation: spin 1s linear infinite;
+}
+
+.dashboard-error {
+  color: #d93636;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-header {
+    padding: 0 5%;
+  }
+
+  .customer-main {
+    width: 90%;
+  }
+
+  .customer-welcome {
+    padding: 35px 22px;
+  }
+
+  .customer-location {
+    font-size: 12px;
+  }
+}
+
+.cart-section {
+  margin-top: 45px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #f0ece7;
+  border-radius: 15px;
+}
+
+.cart-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item,
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0ece7;
+}
+
+.cart-item p {
+  color: #777;
+  margin-bottom: 0;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-controls button {
+  border: none;
+  background: #fff0e9;
+  color: #e54832;
+  padding: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-size: 18px;
+  border: none;
+  margin-top: 12px;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  background: #e54832;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
