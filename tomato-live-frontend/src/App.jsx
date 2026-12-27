@@ -6,7 +6,7 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 
 import CustomerLayout from "./layouts/CustomerLayout";
-
+import AdminDashboard from "./pages/admin/AdminDashboard";
 import CustomerRestaurantMenu from "./pages/customer/CustomerRestaurantMenu";
 import CustomerOrderTracking from "./pages/customer/CustomerOrderTracking";
 import CustomerDashboard from "./pages/customer/CustomerDashboard";
@@ -25,7 +25,8 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
+		<Route path="/admin/dashboard" element={<AdminDashboard />} />
+		<Route path="/admin" element={<AdminDashboard />} />
         {/* All Customer Pages */}
         <Route path="/customer" element={<CustomerLayout />}>
           <Route path="dashboard" element={<CustomerDashboard />} />
