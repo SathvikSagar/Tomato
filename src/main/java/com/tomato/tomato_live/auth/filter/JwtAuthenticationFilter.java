@@ -33,6 +33,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.userDetailsService = userDetailsService;
     }
 
+    // Skip CORS preflight requests
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return "OPTIONS".equalsIgnoreCase(request.getMethod());
+    }
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -57,38 +63,35 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(email);
-                System.out.println("JWT email: " + email);
-                System.out.println("User enabled: " + userDetails.isEnabled());
-                System.out.println("Authorities: " + userDetails.getAuthorities());
 
-                boolean valid = jwtService.isTokenValid(
-                        token,
-                        ((CustomUserDetails) userDetails).getUser()
-                );
+                if (userDetails instanceof CustomUserDetails customUserDetails) {
 
-                System.out.println("JWT valid: " + valid);
+                    boolean valid = userDetails.isEnabled()
+                            && jwtService.isTokenValid(
+                                    token,
+                                    customUserDetails.getUser()
+                            );
 
-                if (userDetails.isEnabled()
-                        && jwtService.isTokenValid(token,
-                                ((com.tomato.tomato_live.auth.security.CustomUserDetails)
-                                        userDetails).getUser())) {
+                    if (valid) {
+                        UsernamePasswordAuthenticationToken authentication =
+                                new UsernamePasswordAuthenticationToken(
+                                        userDetails,
+                                        null,
+                                        userDetails.getAuthorities()
+                                );
 
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(
-                                    userDetails,
-                                    null,
-                                    userDetails.getAuthorities());
+                        authentication.setDetails(
+                                new WebAuthenticationDetailsSource()
+                                        .buildDetails(request)
+                        );
 
-                    authentication.setDetails(
-                            new WebAuthenticationDetailsSource()
-                                    .buildDetails(request));
-
-                    SecurityContextHolder.getContext()
-                            .setAuthentication(authentication);
+                        SecurityContextHolder.getContext()
+                                .setAuthentication(authentication);
+                    }
                 }
             }
+
         } catch (Exception ex) {
-            ex.printStackTrace();
             SecurityContextHolder.clearContext();
         }
 
