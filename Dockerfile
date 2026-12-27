@@ -4,25 +4,14 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
-# Copy Maven configuration first for dependency caching
+COPY settings.xml /root/.m2/settings.xml
 COPY pom.xml .
 
-# Download dependencies with retries
-RUN for i in 1 2 3 4 5; do \
-    mvn -B -ntp dependency:go-offline && break; \
-    if [ "$i" -eq 5 ]; then exit 1; fi; \
-    sleep $((i * 15)); \
-    done
+RUN mvn -B -ntp dependency:go-offline
 
-# Copy application source
 COPY src ./src
 
-# Build with retries
-RUN for i in 1 2 3 4 5; do \
-    mvn -B -ntp -DskipTests package && break; \
-    if [ "$i" -eq 5 ]; then exit 1; fi; \
-    sleep $((i * 15)); \
-    done
+RUN mvn -B -ntp -DskipTests package
 
 # Runtime stage
 FROM eclipse-temurin:21-jre
