@@ -146,11 +146,12 @@ public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration configuration = new CorsConfiguration();
 
     configuration.setAllowedOrigins(
-        List.of(
-            "http://localhost:5173",
-            "https://tomato-live-frontend-zeta.vercel.app"
-        )
-    );
+    	    List.of(
+    	        "http://localhost:5173",
+    	        "https://tomato-live-frontend-zeta.vercel.app",
+    	        "https://tomato-live-frontend-git-main-sathvik-sagars-projects.vercel.app"
+    	    )
+    	);
 
     configuration.setAllowedMethods(
         List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
