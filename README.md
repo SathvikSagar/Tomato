@@ -232,12 +232,10 @@ The goal of Tomato Live is to build a scalable food ordering and delivery backen
 
 The following accounts are available for evaluating the Tomato Live platform.
 
-| Role | Email | Account Status |
+| Role | Email | Account Status | | Password |
 |---|---|---|
-| Admin | `admin@tomatolive.com` | Active (verify) |
-| Customer | `customer2@test.com` | Active |
-| Rider | `rider2@test.com` | Verify approval |
-| Restaurant | `restaurant2@test.com` | Pending verification |
+| Admin | `admin@tomatolive.com` | Active (verify) | Tomato@123 |
+
 
 ### Demo Workflow
 
