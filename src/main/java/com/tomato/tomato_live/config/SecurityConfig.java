@@ -43,7 +43,9 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                // Allow async dispatches and CORS preflight requests
                 .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 // Public endpoints
                 .requestMatchers(
@@ -129,7 +131,7 @@ public class SecurityConfig {
                     "/api/payments/*/mock-success"
                 ).hasRole("CUSTOMER")
 
-                // All other endpoints require authentication
+                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
 
@@ -159,7 +161,12 @@ public class SecurityConfig {
         ));
 
         configuration.setAllowedMethods(List.of(
-            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
         ));
 
         configuration.setAllowedHeaders(List.of(
